@@ -1,0 +1,18 @@
+---
+// Обложка проекта. Без картинки показывает две первые буквы названия,
+// как обозначение элемента в таблице Менделеева.
+import { asset } from '../lib/i18n';
+const { cover, title, class: cls } = Astro.props as { cover?: string; title: string; class?: string };
+const letters = [...title.replace(/[^\p{L}\p{N}]/gu, '')].slice(0, 2);
+const symbol = (letters[0] ?? '').toUpperCase() + (letters[1] ?? '').toLowerCase();
+---
+<div class:list={['aspect-[16/10] overflow-hidden rounded-md bg-surface', cls]}>
+  {cover
+    ? <img src={asset(cover)} alt="" loading="lazy" decoding="async" class="size-full object-cover" />
+    : <div class="symbol grid size-full place-items-center font-display font-extrabold text-accent" aria-hidden="true"><span>{symbol}</span></div>}
+</div>
+
+<style>
+  .symbol { container-type: size; line-height: .8; }
+  .symbol span { font-size: 78cqh; }
+</style>

@@ -1,0 +1,112 @@
+# Настройка админки Pages CMS (https://app.pagescms.org). Необязательна для работы сайта.
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: projects
+    label: Проекты
+    type: collection
+    path: src/content/projects
+    exclude: [_template.md]
+    subfolders: false
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      primary: title
+      fields: [title, status, date]
+    fields:
+      - { name: title, label: Название, type: string, required: true }
+      - { name: summary, label: Коротко о проекте, type: text, required: true }
+      - name: status
+        label: Статус
+        type: select
+        required: true
+        default: in-progress
+        options:
+          values:
+            - { value: in-progress, label: В работе }
+            - { value: planned, label: В планах }
+            - { value: done, label: Готово }
+      - { name: tags, label: Теги, type: string, list: true }
+      - { name: cover, label: Обложка, type: image }
+      - { name: date, label: Дата, type: date }
+      - { name: featured, label: Показывать первым, type: boolean }
+      - name: links
+        label: Ссылки
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Текст кнопки, type: string }
+          - { name: url, label: Адрес, type: string }
+      - { name: body, label: Подробное описание, type: rich-text }
+
+  - name: projects-en
+    label: Проекты, перевод на английский
+    description: Имя файла должно совпадать с именем файла русской версии.
+    type: collection
+    path: src/content/projects-en
+    exclude: [_template.md]
+    subfolders: false
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      primary: title
+      fields: [title]
+    fields:
+      - { name: title, label: Название на английском, type: string, required: true }
+      - { name: summary, label: Коротко на английском, type: text, required: true }
+      - { name: body, label: Подробное описание на английском, type: rich-text }
+
+  - name: profile-ru
+    label: Обо мне (русский)
+    type: file
+    path: src/content/profile/ru.yaml
+    operations: { delete: false }
+    fields:
+      - { name: name, label: Имя, type: string, required: true }
+      - { name: headline, label: Фраза под именем, type: text, required: true }
+      - { name: about, label: О себе, type: text, required: true }
+      - { name: photo, label: Фото, type: image }
+      - name: skills
+        label: Навыки
+        type: object
+        list: true
+        fields:
+          - { name: group, label: Группа, type: string }
+          - { name: items, label: Пункты, type: string, list: true }
+
+  - name: profile-en
+    label: Обо мне (английский)
+    type: file
+    path: src/content/profile/en.yaml
+    operations: { delete: false }
+    fields:
+      - { name: name, label: Имя, type: string, required: true }
+      - { name: headline, label: Фраза под именем, type: text, required: true }
+      - { name: about, label: О себе, type: text, required: true }
+      - { name: photo, label: Фото, type: image }
+      - name: skills
+        label: Навыки
+        type: object
+        list: true
+        fields:
+          - { name: group, label: Группа, type: string }
+          - { name: items, label: Пункты, type: string, list: true }
+
+  - name: contacts
+    label: Контакты
+    type: file
+    path: src/content/contacts.yaml
+    operations: { delete: false }
+    fields:
+      - name: links
+        label: Ссылки
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Название, type: string }
+          - { name: text, label: Подпись справа, type: string }
+          - { name: url, label: Адрес, type: string }

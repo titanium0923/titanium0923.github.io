@@ -1,0 +1,13 @@
+---
+// Кружок показывает готовность: пустой, наполовину заполненный, полный.
+import type { Lang } from '../lib/i18n';
+import { ui } from '../lib/i18n';
+const { status, lang } = Astro.props as { status: 'in-progress' | 'planned' | 'done'; lang: Lang };
+---
+<span class="inline-flex items-center gap-2.5">
+  <svg width=".7em" height=".7em" viewBox="0 0 16 16" aria-hidden="true" class="text-accent">
+    <circle cx="8" cy="8" r="6.5" fill={status === 'done' ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="3" />
+    {status === 'in-progress' && <path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" />}
+  </svg>
+  <span>{ui[lang][status]}</span>
+</span>

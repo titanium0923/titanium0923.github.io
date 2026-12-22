@@ -1,0 +1,15 @@
+# Контакты общие для обоих языков.
+# Пока url пустой, ссылка на сайте не показывается.
+links:
+  - label: GitHub
+    text: titanium0923
+    url: https://github.com/titanium0923
+  - label: Telegram
+    text: ""
+    url: ""        # https://t.me/ваш_ник
+  - label: YouTube
+    text: ""
+    url: ""        # https://youtube.com/@ваш_канал
+  - label: Email
+    text: ""
+    url: ""        # mailto:you@example.com

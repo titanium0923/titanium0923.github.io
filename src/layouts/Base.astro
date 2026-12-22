@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import { getProfile } from '../lib/content';
+import { asset, formatDate, ui, url, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  /** Путь страницы без языка, например projects/demo/ */
+  path?: string;
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+const { lang, path = '', title, description, image, noindex } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'ru' ? 'en' : 'ru';
+const profile = await getProfile(lang);
+const fullTitle = title ? `${title} | ${profile.name}` : profile.name;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const home = url(lang);
+const now = new Date();
+---
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? profile.headline} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={abs(url(lang, path))} />
+        <link rel="alternate" hreflang="ru" href={abs(url('ru', path))} />
+        <link rel="alternate" hreflang="en" href={abs(url('en', path))} />
+      </Fragment>
+    )}
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description ?? profile.headline} />
+    <meta property="og:url" content={abs(url(lang, path))} />
+    <meta property="og:image" content={abs(asset(image ?? 'og.png'))} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+  </head>
+  <body class="flex min-h-svh flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-10 focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">{t.skip}</a>
+
+    <header class="shell flex flex-wrap items-center gap-x-4 sm:gap-x-8 gap-y-3 py-6">
+      {path !== '' && <a href={home} class="link w-full font-display text-3xl font-extrabold leading-none no-underline sm:w-auto">{profile.name}</a>}
+      <nav aria-label={t.menu} class="flex flex-wrap gap-x-4 gap-y-2 text-base sm:gap-x-7 sm:text-lg">
+        <a class="link" href={`${home}#about`}>{t.about}</a>
+        <a class="link" href={`${home}#projects`}>{t.projects}</a>
+        <a class="link" href={`${home}#contacts`}>{t.contacts}</a>
+      </nav>
+      <div class="ml-auto flex items-center gap-1 text-base sm:gap-4 sm:text-lg">
+        <a class="link" href={url(other, path)} hreflang={other} lang={other} aria-label={t.otherLang}>{other.toUpperCase()}</a>
+        <button type="button" id="theme" data-to-light={t.toLight} data-to-dark={t.toDark} aria-label={t.toLight} class="-mr-2.5 grid size-11 place-items-center rounded-full hover:bg-surface">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M11 2a9 9 0 0 1 0 18z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1"><slot /></main>
+
+    <footer class="shell mt-28 flex flex-wrap justify-between gap-x-8 gap-y-1 py-8 text-base text-muted">
+      <span>© {now.getFullYear()} {profile.name}</span>
+      <span>{t.updated} {formatDate(now, lang, { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const button = document.querySelector<HTMLButtonElement>('#theme')!;
+      const label = () => {
+        button.ariaLabel = root.dataset.theme === 'light' ? button.dataset.toDark! : button.dataset.toLight!;
+      };
+      label();
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+        label();
+      });
+    </script>
+  </body>
+</html>

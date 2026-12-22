@@ -1,0 +1,20 @@
+# Английская версия. Поля те же, что в ru.yaml.
+
+name: titanium0923
+
+headline: "One sentence about who I am and what I do goes here."
+
+about: |
+  My story goes here: how I started, what I do now and what interests me.
+
+  A second paragraph works well for hobbies, plans or any detail worth sharing.
+
+photo: ""
+
+skills:
+  - group: Languages
+    items: [First language, Second language]
+  - group: Tools
+    items: [First tool, Second tool, Third tool]
+  - group: Learning
+    items: [New topic]

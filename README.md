@@ -1,43 +1,76 @@
-# Astro Starter Kit: Minimal
+# titanium0923.github.io
+
+Личный сайт на Astro и Tailwind CSS. Русская версия открывается по адресу `/`, английская по адресу `/en/`.
+
+## Первая публикация
+
+1. Создайте на GitHub публичный репозиторий `titanium0923.github.io`, без README и других файлов.
+2. Откройте терминал в папке проекта и выполните:
+
+   ```sh
+   git init -b main
+   git add .
+   git commit -m "Первая версия сайта"
+   git remote add origin https://github.com/titanium0923/titanium0923.github.io.git
+   git push -u origin main
+   ```
+
+3. В репозитории откройте Settings → Pages и в поле Source выберите **GitHub Actions**.
+4. Если первая публикация завершилась ошибкой, потому что шаг 3 ещё не был сделан, откройте вкладку Actions, выберите Publish site и нажмите Run workflow.
+
+Сайт появится на https://titanium0923.github.io. Дальше он обновляется сам после каждого изменения в ветке `main`.
+
+## Где что менять
+
+| Что | Файл |
+|---|---|
+| Имя, фраза под именем, текст о себе, навыки | `src/content/profile/ru.yaml` и `en.yaml` |
+| Ссылки на соцсети и почту | `src/content/contacts.yaml` |
+| Проекты | `src/content/projects/` |
+| Переводы проектов | `src/content/projects-en/` |
+| Картинки | `public/images/` |
+| Цвета | начало `src/styles/global.css` |
+| Названия разделов и кнопок | `src/lib/i18n.ts` |
+
+Любой из этих файлов можно править прямо на сайте GitHub: откройте файл, нажмите на карандаш, затем Commit changes.
+
+## Как добавить проект
+
+1. Скопируйте `src/content/projects/_template.md` в ту же папку под новым именем, например `my-game.md`. Имя файла латиницей станет адресом страницы: `/projects/my-game/`.
+2. Заполните поля. Обязательны `title`, `summary` и `status`.
+3. Обложку положите в `public/images` и укажите `cover: /images/my-game.jpg`. Лучше всего подходит формат 16:10. Без обложки на карточке будут две первые буквы названия.
+
+Раздел выбирается по полю `status`:
+
+| status | Раздел |
+|---|---|
+| `in-progress` | В работе |
+| `planned` | В планах |
+| `done` | Готово |
+
+Когда проект продвинулся, поменяйте одно это слово. Фильтр по тегам появится сам, когда тегов станет больше одного.
+
+**Перевод.** Создайте в `src/content/projects-en/` файл с тем же именем и заполните `title`, `summary` и текст. Статус, теги и обложка возьмутся из русской версии. Без перевода на английской странице будет русский текст.
+
+**Файлы, начинающиеся с `_`, на сайт не попадают.** Так можно хранить черновики.
+
+## Если сайт не обновился
+
+Откройте вкладку Actions. У неудачной публикации в журнале будет указано, в каком файле и поле ошибка. Пока она не исправлена, на сайте остаётся прежняя версия.
+
+Предупреждение `The collection "projects" does not exist or is empty` означает, что проектов пока нет. На публикацию оно не влияет.
+
+## Админка с формами (необязательно)
+
+Файл `.pages.yml` уже настроен для Pages CMS. Войдите на https://app.pagescms.org через GitHub, дайте доступ только к этому репозиторию и редактируйте проекты и профиль через формы. При создании проекта задайте имя файла латиницей.
+
+## Запуск на компьютере (необязательно)
+
+Нужен Node.js 24.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Сайт откроется на http://localhost:4321 и будет обновляться при каждом сохранении файла.

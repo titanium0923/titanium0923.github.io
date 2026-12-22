@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Status from './Status.astro';
+import type { Project } from '../lib/content';
+import { asset, formatDate, ui, url, type Lang } from '../lib/i18n';
+
+const { lang, project: p } = Astro.props as { lang: Lang; project: Project };
+const t = ui[lang];
+const { Content } = await render(p.entry);
+const links = p.links.filter((l) => l.url);
+---
+<Base lang={lang} path={`projects/${p.id}/`} title={p.title} description={p.summary} image={p.cover}>
+  <article class="shell pt-12">
+    <div lang={p.lang === lang ? undefined : p.lang}>
+      <h1 class="max-w-[16ch] text-6xl leading-[.92] sm:text-9xl sm:leading-[.9]">{p.title}</h1>
+      <p class="mt-6 max-w-[44ch] text-2xl leading-snug">{p.summary}</p>
+    </div>
+
+    <div class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-muted">
+      <Status status={p.status} lang={lang} />
+      {p.date && <time datetime={p.date.toISOString().slice(0, 10)}>{formatDate(p.date, lang, { month: 'long', year: 'numeric' })}</time>}
+      {p.tags.length > 0 && <span>{p.tags.join(', ')}</span>}
+    </div>
+
+    {links.length > 0 && (
+      <div class="mt-8 flex flex-wrap gap-3">
+        {links.map((l) => (
+          <a href={l.url} class="inline-flex min-h-11 items-center rounded-full bg-accent px-5 font-semibold text-on-accent hover:opacity-90">{l.label}</a>
+        ))}
+      </div>
+    )}
+
+    {p.cover && <img src={asset(p.cover)} alt="" class="mt-12 max-h-[80svh] w-full rounded-md object-cover" />}
+
+    <div class="prose mt-12" lang={p.lang === lang ? undefined : p.lang}><Content /></div>
+
+    <p class="mt-16"><a class="link" href={`${url(lang)}#projects`}>{t.allProjects}</a></p>
+  </article>
+</Base>

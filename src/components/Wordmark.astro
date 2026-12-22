@@ -1,0 +1,70 @@
+---
+// Имя во всю ширину экрана. Цвет переливается за курсором,
+// как плёнка на анодированном титане.
+const { text } = Astro.props as { text: string };
+---
+<div class="box">
+  <h1 class="wordmark" style={`--chars:${Math.max([...text].length, 4)}`}><span>{text}</span></h1>
+</div>
+
+<style>
+  @property --mx { syntax: '<percentage>'; inherits: true; initial-value: 74%; }
+  @property --my { syntax: '<percentage>'; inherits: true; initial-value: 45%; }
+  .box { container-type: inline-size; }
+  .wordmark {
+    font-size: min(calc(100cqi / (var(--chars) * .385)), 62svh);
+    font-weight: 800;
+    line-height: .86;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    user-select: text;
+    transition: --mx .7s cubic-bezier(.2, .8, .2, 1), --my .7s cubic-bezier(.2, .8, .2, 1);
+  }
+  span {
+    display: inline-block;
+    padding-block: .04em .08em;
+    color: transparent;
+    background: radial-gradient(
+      ellipse 44cqi 30cqi at var(--mx) var(--my),
+      var(--sheen-1) 0%, var(--sheen-2) 34%, var(--sheen-3) 62%, var(--sheen-4) 74%, var(--sheen-2) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  @media (forced-colors: active) { span { color: CanvasText; background: none; } }
+</style>
+
+<script>
+  const mark = document.querySelector<HTMLElement>('.wordmark');
+  const box = mark?.parentElement;
+  const span = mark?.querySelector('span');
+  if (mark && box && span) {
+    // Точная подгонка имени любой длины под ширину экрана
+    const fit = () => {
+      mark.style.fontSize = '';
+      const size = parseFloat(getComputedStyle(mark).fontSize);
+      const next = Math.min((size * box.clientWidth) / span.offsetWidth, innerHeight * 0.62);
+      mark.style.fontSize = `${next}px`;
+    };
+    document.fonts.ready.then(fit);
+    let width = box.clientWidth;
+    new ResizeObserver(() => {
+      if (box.clientWidth === width) return;
+      width = box.clientWidth;
+      fit();
+    }).observe(box);
+
+    if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      const hero = mark.closest<HTMLElement>('section') ?? box;
+      hero.addEventListener('pointerleave', () => {
+        mark.style.removeProperty('--mx');
+        mark.style.removeProperty('--my');
+      });
+      hero.addEventListener('pointermove', (e) => {
+        const r = span.getBoundingClientRect();
+        mark.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+        mark.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+      }, { passive: true });
+    }
+  }
+</script>
